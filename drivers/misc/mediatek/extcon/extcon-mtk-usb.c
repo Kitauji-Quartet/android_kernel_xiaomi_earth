@@ -267,7 +267,6 @@ static struct charger_device *primary_charger;
 int usb_otg;
 /*C3T code for HQ-223303 by gengyifei at 2022/7/25 end*/
 static int mtk_usb_extcon_set_vbus_v1(bool is_on) {
-	
 	if (!primary_charger) {
 		primary_charger = get_charger_by_name("primary_chg");
 		if (!primary_charger) {
@@ -300,7 +299,7 @@ static int mtk_usb_extcon_set_vbus_v1(bool is_on) {
 	if (is_on) {
 		charger_dev_enable_otg(primary_charger, true);
 		charger_dev_set_boost_current_limit(primary_charger,
-			500000);
+			1500000);
 	} else {
 		charger_dev_enable_otg(primary_charger, false);
 	}
